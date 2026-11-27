@@ -17,4 +17,5 @@ My Neovim config, for Windows and WSL (Fedora). It also works inside VSCode thro
   selection (otherwise it interrupts as usual), Ctrl+V and right-click paste. Ctrl++ / Ctrl+- / Ctrl+0 zoom the text inside the window (the window keeps its size). An existing `~/.wezterm.lua` is
   kept as `.bak`.
 
-Required tools: [docs/dependencies.md](docs/dependencies.md). Keymaps and details: [AGENTS.md](AGENTS.md).
+Required tools: [docs/dependencies.md](docs/dependencies.md). What each feature does: [openspec/specs/](openspec/specs/). Rules and
+design decisions: [AGENTS.md](AGENTS.md).
