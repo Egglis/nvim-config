@@ -21,6 +21,10 @@ config.window_padding = { left = 0, right = 0, top = 0, bottom = 0 }
 config.colors = { background = "#1a1b26" }
 config.use_resize_increments = true
 
+-- Like Windows Terminal: Ctrl++ / Ctrl+- change the font size inside the window (more or fewer
+-- rows/columns) instead of resizing the window.
+config.adjust_window_size_when_changing_font_size = false
+
 -- New windows open Fedora (WSL) in the Linux home folder, with the login shell (zsh)
 local wsl_domains = wezterm.default_wsl_domains()
 for _, dom in ipairs(wsl_domains) do
@@ -51,6 +55,11 @@ config.keys = {
     end),
   },
   { key = "v", mods = "CTRL", action = act.PasteFrom("Clipboard") },
+
+  -- Zoom the text. The Norwegian + key sends "+" with no Shift, which WezTerm's defaults don't bind.
+  { key = "+", mods = "CTRL", action = act.IncreaseFontSize },
+  { key = "-", mods = "CTRL", action = act.DecreaseFontSize },
+  { key = "0", mods = "CTRL", action = act.ResetFontSize },
 }
 
 -- Right-click pastes, like Windows Terminal.

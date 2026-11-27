@@ -14,7 +14,7 @@ My Neovim config, for Windows and WSL (Fedora). It also works inside VSCode thro
 - **WezTerm** (Windows): run `pwsh wezterm/install.ps1`. It writes `~/.wezterm.lua` as a one-line loader of
   `wezterm/wezterm.lua`, so repo edits apply on save. Opens Fedora (WSL `FedoraLinux-45`) in `~`, no tab bar or padding, and
   Ctrl+ø / Ctrl+æ send the same keys as in Windows Terminal. Copy/paste like Windows Terminal: Ctrl+C copies a
-  selection (otherwise it interrupts as usual), Ctrl+V and right-click paste. An existing `~/.wezterm.lua` is
+  selection (otherwise it interrupts as usual), Ctrl+V and right-click paste. Ctrl++ / Ctrl+- / Ctrl+0 zoom the text inside the window (the window keeps its size). An existing `~/.wezterm.lua` is
   kept as `.bak`.
 
 Required tools: [docs/dependencies.md](docs/dependencies.md). Keymaps and details: [AGENTS.md](AGENTS.md).
