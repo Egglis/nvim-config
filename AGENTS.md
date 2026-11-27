@@ -44,6 +44,9 @@ nvim/
 ├── windows-terminal/
 │   ├── neovim.json                 # Only the Neovim-related Windows Terminal actions + key bindings (Ctrl+ø zoom, Ctrl+æ normal mode)
 │   └── install.ps1                 # Merges neovim.json into the live Windows Terminal settings.json (from WSL: pwsh.exe -ExecutionPolicy Bypass)
+├── wezterm/
+│   ├── wezterm.lua                 # WezTerm config: default domain WSL:FedoraLinux-45 (in ~), Hack Nerd Font Mono, no tab bar/padding (tokyonight bg fills the leftover strip), Ctrl+ø/Ctrl+æ → <F13>/<F14>, Ctrl+C copies a selection (else passes through), Ctrl+V/right-click paste
+│   └── install.ps1                 # Writes ~/.wezterm.lua as a dofile() loader of wezterm.lua (old file kept as .bak)
 └── lua/
     ├── config/
     │   ├── options.lua             # All vim options (clipboard only in standalone)

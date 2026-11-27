@@ -114,5 +114,7 @@ Run `opencode`, then `/connect` to log in to the provider (once per platform; Wi
 - **Windows Terminal:** WSL adds a `FedoraLinux-45` profile. To make new tabs open Fedora: Settings →
   Startup → Default profile → FedoraLinux-45 (in `settings.json`: `defaultProfile` = that profile's
   `guid`, from `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Microsoft.WSL\`).
+- **WezTerm:** `pwsh wezterm/install.ps1` (from the Windows checkout). `wezterm/wezterm.lua` sets
+  `default_domain = "WSL:FedoraLinux-45"`; if the distro has another name (`wsl -l -v`), change it there.
 - **VSCode:** `code --install-extension ms-vscode-remote.remote-wsl`. Then `code .` in a WSL folder opens it
   through Remote-WSL (the first run installs the VS Code Server in WSL).
