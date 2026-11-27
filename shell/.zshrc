@@ -7,6 +7,14 @@ case ":$PATH:" in
 esac
 export EDITOR=nvim
 
+# .NET SDK installed per user (dotnet-install.sh) in ~/.dotnet, ahead of the older distro SDK in /usr;
+# ~/.dotnet/tools holds global tools such as pwsh.
+export DOTNET_ROOT="$HOME/.dotnet"
+case ":$PATH:" in
+  *":$HOME/.dotnet:"*) ;;
+  *) export PATH="$HOME/.dotnet:$HOME/.dotnet/tools:$PATH" ;;
+esac
+
 # WSL appends the whole Windows PATH (~75 /mnt/c folders). Looking up a missing command then takes ~0.5 s,
 # which syntax highlighting does on every keystroke. Keep only C:\Windows and System32 (cmd.exe, clip.exe).
 if [[ -n $WSL_DISTRO_NAME ]]; then
