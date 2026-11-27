@@ -65,7 +65,8 @@ is_wsl() {
 }
 
 # Every tool and login in docs/dependencies.md for Linux — keep the two in step. Not part of
-# `gates`: it checks the machine, not the code.
+# `gates`: it checks the machine, not the code. setup.sh runs each `MISSING <tool> — <command>` line's
+# command as is, so it must be a single runnable bash command, ordered after anything it needs.
 deps() {
   local fail=0 v
   check() {
@@ -83,27 +84,27 @@ deps() {
     v=$(tree-sitter --version 2>/dev/null | head -n1 | sed -E 's/^tree-sitter ([0-9.]+).*/\1/') && version_ge "$v" 0.26.1
   }
   check 'nvim 0.12+ — sudo dnf install neovim' nvim_ok
-  check 'stylua — npm i -g @johnnymorganz/stylua-bin' stylua --version
   check 'git — sudo dnf install git' git --version
-  check 'node — sudo dnf install nodejs npm' node --version
+  check 'node — sudo dnf install nodejs npm && npm config set prefix ~/.local' node --version
+  check 'stylua — npm i -g @johnnymorganz/stylua-bin' stylua --version
   check 'openspec — npm i -g @fission-ai/openspec' openspec --version
+  check 'opencode — npm i -g @opencode/cli' opencode --version
+  check 'oh-my-posh — sudo dnf install gawk unzip && curl -s https://ohmyposh.dev/install.sh | bash -s -- -d ~/.local/bin' oh-my-posh --version
   check 'rg — sudo dnf install ripgrep' rg --version
   check 'fd — sudo dnf install fd-find' fd --version
-  check 'opencode — npm i -g @opencode/cli' opencode --version
   check 'lazygit — sudo dnf copr enable atim/lazygit && sudo dnf install lazygit' lazygit --version
   check 'tree-sitter 0.26.1+ — sudo dnf install tree-sitter-cli' ts_ok
   check 'gcc — sudo dnf install gcc' gcc --version
   check 'make — sudo dnf install make' make --version
   check 'trash — sudo dnf install trash-cli' command -v trash
   check 'zsh — sudo dnf install zsh' zsh --version
-  check 'oh-my-posh — sudo dnf install gawk unzip && curl -s https://ohmyposh.dev/install.sh | bash -s -- -d ~/.local/bin' oh-my-posh --version
   check 'fzf — sudo dnf install fzf' fzf --version
   check 'zsh-autosuggestions — sudo dnf install zsh-autosuggestions' \
     test -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
   check 'zsh-syntax-highlighting — sudo dnf install zsh-syntax-highlighting' \
     test -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
   if is_wsl; then
-    check 'win32yank.exe — ln -s "/mnt/c/Program Files/Neovim/bin/win32yank.exe" ~/.local/bin/ (see docs/wsl.md)' \
+    check 'win32yank.exe — mkdir -p ~/.local/bin && ln -sf "/mnt/c/Program Files/Neovim/bin/win32yank.exe" ~/.local/bin/' \
       command -v win32yank.exe
   fi
   echo "DEPS_EXIT:$fail"

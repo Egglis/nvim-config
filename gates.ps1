@@ -41,6 +41,8 @@ $targets = [ordered]@{
 
     # Every tool and login in docs/dependencies.md — keep the two in step. Not part of
     # `gates`: it checks the machine, not the code, and auth checks may need the network.
+    # setup.ps1 runs each `MISSING <tool> — <command>` line's command as is, so it must be a single
+    # runnable pwsh command, ordered after anything it needs.
     'deps' = {
         $script:depFail = 0
         function Check([string]$Msg, [scriptblock]$Cmd) {
@@ -48,24 +50,26 @@ $targets = [ordered]@{
             try { & $Cmd *> $null; $ok = $LASTEXITCODE -eq 0 } catch { $ok = $false }
             if (-not $ok) { Write-Host $Msg; $script:depFail = 1 }
         }
-        Check 'MISSING nvim 0.12+ — winget upgrade Neovim.Neovim' {
+        Check 'MISSING nvim 0.12+ — winget install Neovim.Neovim' {
             $v = [version]((nvim --version | Select-Object -First 1) -replace '^NVIM v([\d.]+).*$', '$1')
             if ($v -lt [version]'0.12') { throw "nvim $v is older than 0.12" }
         }
-        Check 'MISSING stylua — winget install JohnnyMorganz.StyLua' { stylua --version }
         Check 'MISSING git — winget install Git.Git' { git --version }
         Check 'MISSING node — winget install OpenJS.NodeJS.LTS' { node --version }
+        Check 'MISSING stylua — winget install JohnnyMorganz.StyLua' { stylua --version }
         Check 'MISSING openspec — npm i -g @fission-ai/openspec' { openspec --version }
+        Check 'MISSING opencode — npm i -g @opencode/cli' { opencode --version }
         Check 'MISSING pwsh — winget install Microsoft.PowerShell' { pwsh --version }
-        Check 'MISSING rg - winget install BurntSushi.ripgrep.MSVC' { rg --version }
-        Check 'MISSING fd - scoop install fd' { fd --version }
-        Check 'MISSING opencode - npm i -g @opencode/cli' { opencode --version }
-        Check 'MISSING lazygit - winget install JesseDuffield.lazygit' { lazygit --version }
-        Check 'MISSING tree-sitter 0.26.1+ - scoop install tree-sitter' {
+        Check 'MISSING oh-my-posh — winget install JanDeDobbeleer.OhMyPosh' { oh-my-posh --version }
+        Check 'MISSING scoop — Invoke-RestMethod get.scoop.sh | Invoke-Expression' { Get-Command scoop -ErrorAction Stop }
+        Check 'MISSING rg — winget install BurntSushi.ripgrep.MSVC' { rg --version }
+        Check 'MISSING fd — scoop install fd' { fd --version }
+        Check 'MISSING lazygit — winget install JesseDuffield.lazygit' { lazygit --version }
+        Check 'MISSING tree-sitter 0.26.1+ — scoop install tree-sitter' {
             $v = [version]((tree-sitter --version | Select-Object -First 1) -replace '^tree-sitter ([\d.]+).*$', '$1')
             if ($v -lt [version]'0.26.1') { throw "tree-sitter $v is older than 0.26.1" }
         }
-        Check 'MISSING C compiler (MSVC) - winget install Microsoft.VisualStudio.2022.BuildTools, with the C++ workload' {
+        Check 'MISSING C compiler (MSVC) — winget install Microsoft.VisualStudio.2022.BuildTools --override "--add Microsoft.VisualStudio.Workload.VCTools --includeRecommended --passive --wait"' {
             $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
             $p = & $vswhere -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
             if (-not $p) { throw 'no Visual Studio install with the VC tools' }
