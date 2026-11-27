@@ -18,3 +18,7 @@ Ideas not yet started. Each one becomes an OpenSpec change (`/opsx-explore` or `
   stays open while fixing (e.g. `folke/trouble.nvim` or `stevearc/quicker.nvim`).
 - [ ] **Better Markdown** — render-markdown for ordinary `.md` files (today only the OpenCode panel), the
   `marksman` LSP, and maybe a browser preview (`markdown-preview.nvim`).
+- [ ] **Setup repo for a new computer** — keep Neovim at the repo root and add more tool configs as folders next
+  to `powershell/`, `shell/`, `windows-terminal/`, `wezterm/` (e.g. git). One rerunnable setup script per OS
+  (`setup.ps1` for Windows, `setup.sh` for Linux/WSL) that runs each folder's install/link step, then checks
+  tools against `docs/dependencies.md` (`gates.ps1 deps` / `gates.sh deps`).
