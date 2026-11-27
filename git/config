@@ -1,0 +1,4 @@
+# Shared git settings for every machine, included from the global ~/.gitconfig by git/install.*.
+# Identity (user.name/user.email) stays in ~/.gitconfig.
+[init]
+	defaultBranch = master

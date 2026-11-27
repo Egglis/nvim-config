@@ -72,10 +72,15 @@ code is the reference for keys, plugins and options (in Neovim, `<leader>fk` lis
 
 ## Other configs in this repo
 
-Each folder has its own install step (see `readme.md`):
+A config folder installs itself with `<folder>/install.sh` (Linux) and/or `<folder>/install.ps1`
+(Windows): safe to rerun, prints `ok` when already in place, keeps a replaced live file as `.bak`. The setup
+scripts find these steps, so a new folder needs no other wiring.
 
 - `powershell/` — copy of the live pwsh profile (`sprofile` copies the live one back).
-- `shell/.zshrc` — zsh profile, used live through a link from `~/.zshrc`. Same aliases as the pwsh profile.
+- `shell/` — zsh profile; `install.sh` links `~/.zshrc` to `shell/.zshrc` and offers zsh as the login shell.
+  Same aliases as the pwsh profile.
+- `git/` — shared git settings (`config`) plus per-platform files (`linux`, `wsl`, `windows`); the install
+  steps add them as `include.path` to the global git config. Identity stays machine-local.
 - `windows-terminal/` — only the Neovim-related bindings; `install.ps1` merges them into the live settings.
 - `wezterm/` — WezTerm config (Windows, opens Fedora); `install.ps1` writes `~/.wezterm.lua` as a loader.
 

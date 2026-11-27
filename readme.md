@@ -6,6 +6,11 @@ My Neovim config, for Windows and WSL (Fedora). It also works inside VSCode thro
 
 - **Windows:** clone to `%LOCALAPPDATA%\nvim`
 - **WSL:** clone to `~/.config/nvim`, see [docs/wsl.md](docs/wsl.md)
+- **zsh profile** (WSL): run `./shell/install.sh`. It links `~/.zshrc` to `shell/.zshrc` (an existing file is
+  kept as `.bak`) and offers to make zsh the login shell.
+- **git** (WSL): run `./git/install.sh`. It includes `git/config`, `git/linux.config` and `git/wsl.config`
+  from `~/.gitconfig` (default branch, line endings, Windows Credential Manager) and asks for your name and
+  email if unset.
 - **Windows Terminal** (both): run `pwsh windows-terminal/install.ps1` from the repo on Windows. It adds
   the Neovim key bindings (Ctrl+ø zooms the terminal, Ctrl+æ toggles terminal mode) to Windows Terminal's
   `settings.json`, keeping everything else. From WSL: `pwsh.exe -ExecutionPolicy Bypass -File "$(wslpath -w
