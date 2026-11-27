@@ -52,5 +52,50 @@ return {
       end
       return ok
     end)
+
+    -- The panel's windows are 'winfixbuf', so once the last code window closes nothing can show a file
+    -- (and the panel can't close its own last window). Put a code window back on the left, with the most
+    -- recently used file.
+    local group = vim.api.nvim_create_augroup("OpencodeCodeWindow", { clear = true })
+    local exiting = false
+    vim.api.nvim_create_autocmd("VimLeavePre", {
+      group = group,
+      callback = function()
+        exiting = true
+      end,
+    })
+    vim.api.nvim_create_autocmd("WinClosed", {
+      group = group,
+      callback = function()
+        vim.schedule(function()
+          if exiting then
+            return
+          end
+          local panel = false
+          for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+            if vim.api.nvim_win_get_config(win).relative == "" then
+              if not vim.bo[vim.api.nvim_win_get_buf(win)].filetype:match("^opencode") then
+                return
+              end
+              panel = true
+            end
+          end
+          if not panel then
+            return
+          end
+
+          local last
+          for _, info in ipairs(vim.fn.getbufinfo({ buflisted = 1 })) do
+            if vim.bo[info.bufnr].buftype == "" and (not last or info.lastused > last.lastused) then
+              last = info
+            end
+          end
+          local buf = last and last.bufnr or vim.api.nvim_create_buf(true, false)
+          local win = vim.api.nvim_open_win(buf, true, { split = "left", win = -1 })
+          vim.wo[win].winfixbuf = false
+          vim.api.nvim_win_set_width(win, math.floor(vim.o.columns * (1 - opts.ui.window_width)))
+        end)
+      end,
+    })
   end,
 }
